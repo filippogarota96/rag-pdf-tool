@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manuale AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo">📖</div>
+  <h1>Manuale AI</h1>
+  <div class="badge" id="serverBadge">● offline</div>
+</header>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside>
+
+    <!-- Carica PDF -->
+    <div class="load-panel">
+      <div class="section-label">Carica Manuale</div>
+      <input type="text" id="pdfPath" placeholder="/percorso/al/manuale.pdf" />
+      <button class="btn btn-primary" id="loadBtn" onclick="caricaPDF()">
+        ⬆ Carica e indicizza
+      </button>
+    </div>
+
+    <!-- Info PDF -->
+    <div>
+      <div class="section-label">Info</div>
+      <div class="info-box" id="infoBox">
+        Nessun PDF caricato<br>
+        Inserisci il percorso e clicca Carica
+      </div>
+    </div>
+
+    <!-- Modalità -->
+    <div>
+      <div class="section-label">Modalità</div>
+      <div class="mode-tabs">
+        <button class="tab active" id="tabSemantica" onclick="setMode('semantica')">
+          🔍 Domanda
+        </button>
+        <button class="tab" id="tabCapitolo" onclick="setMode('capitolo')">
+          📄 Capitolo
+        </button>
+      </div>
+    </div>
+
+    <!-- Selettore pagine (modalità capitolo) -->
+    <div id="paginaPanel" style="display:none">
+      <div class="section-label">Intervallo Pagine</div>
+      <div class="range-inputs">
+        <input type="number" id="paginaDa" value="1" min="1" placeholder="Da" />
+        <span>→</span>
+        <input type="number" id="paginaA" value="20" min="1" placeholder="A" />
+      </div>
+      <button class="btn btn-primary" onclick="riassumi()">
+        📝 Riassumi
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <div class="messages" id="messages">
+      <div class="empty" id="emptyState">
+        <div class="icon">🧠</div>
+        <h2>Nessun manuale caricato</h2>
+        <p>Inserisci il percorso del tuo PDF nella sidebar e clicca "Carica e indicizza" per iniziare.</p>
+      </div>
+    </div>
+
+    <div class="input-bar" id="inputBar" style="display:none">
+      <textarea
+        id="inputDomanda"
+        placeholder="Fai una domanda sul manuale..."
+        rows="1"
+        onkeydown="handleKey(event)"
+        oninput="autoResize(this)"
+      ></textarea>
+      <button class="send-btn" id="sendBtn" onclick="inviaDomanda()">➤</button>
+    </div>
+
+    <div id="statusBar"></div>
+  </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
